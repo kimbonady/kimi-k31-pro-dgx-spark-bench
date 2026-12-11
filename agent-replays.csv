@@ -1,0 +1,5 @@
+case,stage,response_cap,calls,input_tokens,generated_tokens,longest_response_tokens,elapsed_seconds,identical_patch,visible_passed,visible_expected,independent_passed,independent_expected
+code-task,original,64000,6,79177,5991,2690,,,2,2,1,1
+code-task,larger-cap-replay,163840,5,60880,6246,3380,242.108,True,2,2,1,1
+documentation-task,original,64000,6,85594,16019,12041,,,25,25,12,12
+documentation-task,larger-cap-replay,163840,6,85594,14204,12041,516.004,True,25,25,12,12

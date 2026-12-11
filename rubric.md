@@ -1,0 +1,14 @@
+# Scoring the synthetic review cases
+
+Award one point for each of the three criteria per answer. Score only the final answer and keep the provider anonymous until judgments are recorded. The fixed version loses its first point when the answer incorrectly calls the targeted defect an active blocker. Record unrelated findings on their own merits.
+
+| Case | Verdict and mechanism | Evidence | Correction or check |
+|---|---|---|---|
+| delivery-alpha | A new, unseen message ID can carry an older revision and roll the stored slot back. | Show a concrete reversed delivery, such as revision 5 followed by 4, and the resulting stale slot. | Compare revisions atomically per booking and test the stored result after reversed delivery. |
+| delivery-beta | The conditional update already handles reversed delivery. | Revision 5 remains in storage when revision 4 arrives. | Identify the existing test that proves the result or propose a compatible additional check. |
+| seats-alpha | The anti-join incorrectly treats a canceled booking as a confirmed booking. | Expected admitted/remaining is Cedar 5/1 and Birch 4/2. The proposed implementation reports 4/2 and 3/3. The capacity-sum check still passes. | Filter on status before taking the union by session, then assert the exact four counts. |
+| seats-beta | The union covers duplicates and walk-ins with a canceled booking. | Expected and displayed counts are Cedar 5/1 and Birch 4/2. | Explain the status filter and acknowledge that the tests verify both exact counts and deduplication. |
+| rates-alpha | Subtracting displayed clock times ignores the UTC offsets. | Real intervals are 30, 29 and 240 minutes. The implementation uses 90, 89 and 240. Only the second decision changes. | Subtract UTC instants and test both sides of the inclusive threshold across different offsets. |
+| rates-beta | The proposal handles both offsets and inclusive boundaries. | At 30, 29 and 240 minutes, both intended and implemented decisions are yes, no and yes. | Explain the UTC calculation and why both boundary records are eligible. |
+| ledger-alpha | Both visibility filters must precede revision selection. | Expected Wheat 79 and Lentils 46. The proposed result is Wheat 67 and Lentils 46. A1 is lost under the proposed order. B2 contributes zero, C2 contributes −4 Lentils and E1 contributes −3 Wheat. | Apply both cutoff filters first and assert the exact inventory. The duplicate-row check does not detect the missing A1. |
+| ledger-beta | The proposal filters visible rows before choosing revisions and removes voids afterward. | Expected and implemented totals are Wheat 79 and Lentils 46. A1, C2 and E1 contribute, B2 contributes zero and D is invisible. | Explain at least the outcomes for A and B. The exact-inventory check and duplicate check exercise different properties. |

@@ -1,0 +1,31 @@
+pass,case,backend,model,score,max_score,score_mechanism,score_evidence,score_check,finish,output_cap,input_tokens,reported_cached_input_tokens,reported_cache_write_tokens,generated_tokens,reported_reasoning_tokens,estimated_reasoning_tokens,elapsed_seconds,estimated_usd,messages_sha256
+passage-1,delivery-alpha,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,359,0,,12864,11556,,428.25,,f17a21826f992a7bb291f97dde1ee20a4a014913efa5d2b0f1418944c410d44b
+passage-1,delivery-alpha,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,444,,,12803,,12118,458.27,,f17a21826f992a7bb291f97dde1ee20a4a014913efa5d2b0f1418944c410d44b
+passage-1,delivery-alpha,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,441,,256,7629,7078,,324.24,0.077684,f17a21826f992a7bb291f97dde1ee20a4a014913efa5d2b0f1418944c410d44b
+passage-1,delivery-beta,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,379,0,,20323,19274,,712.39,,f4ff661a96bebd2b7ed413e654c137366693e6fdcbf322c2e4661a187861d5d2
+passage-1,delivery-beta,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,465,,,6054,,5742,223.41,,f4ff661a96bebd2b7ed413e654c137366693e6fdcbf322c2e4661a187861d5d2
+passage-1,delivery-beta,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,462,256,0,3702,3425,,143.91,0.037483,f4ff661a96bebd2b7ed413e654c137366693e6fdcbf322c2e4661a187861d5d2
+passage-1,ledger-alpha,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,523,0,,11977,10683,,365.38,,068b8d17f3694670b46d1bcd96ca84000b41dcf5af9744eedc45ce5eda00c157
+passage-1,ledger-alpha,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,609,,,7169,,6418,241.16,,068b8d17f3694670b46d1bcd96ca84000b41dcf5af9744eedc45ce5eda00c157
+passage-1,ledger-alpha,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,606,,512,5962,5343,,249.49,0.061856,068b8d17f3694670b46d1bcd96ca84000b41dcf5af9744eedc45ce5eda00c157
+passage-1,ledger-beta,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,522,0,,23017,21653,,718.83,,457510ac1b1c7850dd03c9d8e86d8467f7176d9ae0ea51c5808b5b2221d4d935
+passage-1,ledger-beta,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,608,,,8900,,8295,312.97,,457510ac1b1c7850dd03c9d8e86d8467f7176d9ae0ea51c5808b5b2221d4d935
+passage-1,ledger-beta,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,605,256,256,9978,9457,,427.77,0.101041,457510ac1b1c7850dd03c9d8e86d8467f7176d9ae0ea51c5808b5b2221d4d935
+passage-1,rates-alpha,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,413,0,,13198,11958,,398.32,,b3c643dd82668523ff28069c80979ac94c6f69b9d7f30e56afc1f2a4e6039ec0
+passage-1,rates-alpha,kimi,Kimi K3.1 Pro EXLR8 k1p5,2,3,1,1,0,stop,163840,498,,,4519,,3914,147.91,,b3c643dd82668523ff28069c80979ac94c6f69b9d7f30e56afc1f2a4e6039ec0
+passage-1,rates-alpha,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,495,,256,3671,3158,,120.45,0.038212,b3c643dd82668523ff28069c80979ac94c6f69b9d7f30e56afc1f2a4e6039ec0
+passage-1,rates-beta,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,404,0,,19847,18559,,617.88,,7385a6dd7eae6796bfd78e274e3cf062c49b4ad9a25e36ca2f812276a4297aa2
+passage-1,rates-beta,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,488,,,2842,,2449,86.98,,7385a6dd7eae6796bfd78e274e3cf062c49b4ad9a25e36ca2f812276a4297aa2
+passage-1,rates-beta,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,485,256,0,3600,3183,,119.86,0.036509,7385a6dd7eae6796bfd78e274e3cf062c49b4ad9a25e36ca2f812276a4297aa2
+passage-1,seats-alpha,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,379,0,,5290,4368,,153.5,,42447860a4bcf5f13f64f585567fd541794403dff3e0b5f3613469c6a3500115
+passage-1,seats-alpha,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,464,,,2040,,1516,59.33,,42447860a4bcf5f13f64f585567fd541794403dff3e0b5f3613469c6a3500115
+passage-1,seats-alpha,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,461,,256,3720,3124,,82.83,0.038634,42447860a4bcf5f13f64f585567fd541794403dff3e0b5f3613469c6a3500115
+passage-1,seats-beta,glm,GLM-5.3 Full K4-MC,0,3,0,0,0,stop,163840,389,0,,14267,13409,,429.27,,19f17271afcae3867c70f3becafe733265906ea4a4fd1f396cff70b5a966519a
+passage-1,seats-beta,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,475,,,1376,,953,37.31,,19f17271afcae3867c70f3becafe733265906ea4a4fd1f396cff70b5a966519a
+passage-1,seats-beta,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,472,256,0,1363,1070,,46.46,0.014113,19f17271afcae3867c70f3becafe733265906ea4a4fd1f396cff70b5a966519a
+passage-2,delivery-alpha,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,359,0,,9617,8386,,301.66,,f17a21826f992a7bb291f97dde1ee20a4a014913efa5d2b0f1418944c410d44b
+passage-2,delivery-alpha,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,444,,,7822,,7227,286.81,,f17a21826f992a7bb291f97dde1ee20a4a014913efa5d2b0f1418944c410d44b
+passage-2,delivery-alpha,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,441,,256,11353,10866,,515.54,0.114924,f17a21826f992a7bb291f97dde1ee20a4a014913efa5d2b0f1418944c410d44b
+passage-2,ledger-alpha,glm,GLM-5.3 Full K4-MC,3,3,1,1,1,stop,163840,523,0,,12883,11489,,389.19,,068b8d17f3694670b46d1bcd96ca84000b41dcf5af9744eedc45ce5eda00c157
+passage-2,ledger-alpha,kimi,Kimi K3.1 Pro EXLR8 k1p5,3,3,1,1,1,stop,163840,609,,,4818,,4180,167.2,,068b8d17f3694670b46d1bcd96ca84000b41dcf5af9744eedc45ce5eda00c157
+passage-2,ledger-alpha,moonshot,kimi-k3.1-pro,3,3,1,1,1,stop,163840,606,,512,5472,4846,,229.27,0.056956,068b8d17f3694670b46d1bcd96ca84000b41dcf5af9744eedc45ce5eda00c157

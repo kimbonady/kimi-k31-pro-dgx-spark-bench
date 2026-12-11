@@ -1,0 +1,19 @@
+case,backend,output_cap,input_tokens,generated_tokens,reported_reasoning_tokens,estimated_reasoning_tokens,finish,elapsed_seconds,targeted_verdict
+long-review-1,glm,32768,7579,27641,24577,,stop,925.11,
+long-review-1,glm,65536,7579,52642,49153,,stop,2432.38,
+long-review-1,glm,163840,7579,76819,73646,,stop,2406.0,
+long-review-2,glm,32768,4865,28124,24577,,stop,987.47,
+long-review-2,glm,163840,4865,83373,80309,,stop,2310.39,
+long-review-1,kimi,163840,8186,43908,,40004,stop,1666.09,
+long-review-1,firecrab,163840,8186,43741,,39885,stop,1607.68,
+long-review-2,kimi,32768,5292,32768,,32023,length,1255.07,
+long-review-2,kimi,49152,5292,36702,,32023,stop,1390.21,
+long-review-2,kimi,163840,5292,36702,,32023,stop,1390.51,
+pair-1-defect,glm,163840,793,25766,22731,,stop,727.01,partial
+pair-1-defect,kimi,163840,961,15064,,12472,stop,545.33,complete
+pair-1-control,glm,163840,861,37739,33745,,stop,1013.72,no targeted false positive
+pair-1-control,kimi,163840,1034,13821,,11734,stop,510.53,no targeted false positive
+pair-2-defect,glm,163840,730,31298,28116,,stop,856.67,partial
+pair-2-defect,kimi,163840,892,18172,,15387,stop,665.62,partial
+pair-2-control,glm,163840,743,30245,26793,,stop,803.81,no targeted false positive
+pair-2-control,kimi,163840,904,12384,,9287,stop,441.13,no targeted false positive
