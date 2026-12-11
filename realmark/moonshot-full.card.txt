@@ -1,0 +1,42 @@
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ RealMark Results  ·  kimi-k3.1-pro  ·  temperature server default  ·  tool choice auto               │
+│ RIPAL Score: 1,024.9  A+                                                                             │
+│                                                                                                      │
+│ C    Score  Decode (t/s)    Prefill (t/s)  Fixed (s)  Context (t)   Done  Time (s)  Think  Match (%) │
+│ 1    645.0   42.1 (42.1)    288.0 (288.0)      3.30¹  126K (126K)  16/16  1,005.50    49%  100% (A+) │
+│ 2  1,035.9   78.8 (39.4)  1,673.2 (836.6)      3.30¹   196K (98K)  16/16    506.12    27%  100% (A+) │
+│ 4  1,611.0  136.9 (34.2)  2,231.9 (558.0)      3.30¹   341K (85K)  16/16    251.71    14%  100% (A+) │
+│                                                                                                      │
+│ Score  ·  Y: points ±1 task-adjusted SD            Total decode~  ·  Y: t/s ±1σ                      │
+│ 1,900 │                                        ⢲   160 │                                         ⢀⣀⣹ │
+│       │                                        ⢸       │                         ⣀⣀⣀⣀⠤⠤⠤⠤⠔⠒⠒⠒⠊⠉⠉⠉⠁ ⠼ │
+│       │                                        ⣸    95 │          ⢀⣀⣀⡠⢽⠥⠤⠒⠒⠒⠒⠉⠉⠉⠉                    │
+│       │                                   ⣀⠤⠔⠒⠉⢸       │⣤⡠⠤⠤⠔⠒⠒⠊⠉⠉⠁   ⠉⠁                             │
+│       │                              ⣀⠤⠔⠊⠉     ⢸    30 └──────────────────────────────────────────── │
+│       │             ⣀⡀         ⢀⣀⠤⠔⠊⠉          ⠉        C=1          C=2                         C=4 │
+│ 1,250 │             ⢸     ⢀⣀⠤⠒⠊⠁                                                                     │
+│       │             ⢸⢀⡠⠤⠒⠉⠁                        Total prefill~  ·  Y: t/s ±1σ                     │
+│       │          ⢀⡠⠔⢺⠁                             19,000 │             ⢹⠁                           │
+│       │      ⢀⡠⠔⠊⠁  ⢸                                     │             ⢸                          ⢤ │
+│       │  ⢀⡠⠔⠊⠁      ⠚⠂                              9,500 │             ⢸                          ⢸ │
+│       │⡖⠊⠁                                                │⡏      ⣀⣀⣀⣀⣀⣀⣸⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⢼ │
+│   600 └⠉────────────────────────────────────────        0 └⠉⠉⠉⠉⠉⠉⠉──────⠉⠁─────────────────────────⠉ │
+│        C=1         C=2                       C=4           C=1         C=2                       C=4 │
+│                                                                                                      │
+│ Transformation by context (t)  ·  Y: mean %, x = match    Prefill by context (t)  ·  Y: t/s, C=1     │
+│ 100 │⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁   15,000 │                           ⣆           ⢠⠃ │
+│     │                                                     │                   ⡸⡄     ⢸⠸⡀          ⡜  │
+│  50 │                                               7,500 │                   ⡇⢇     ⡜ ⢇         ⢠⠃  │
+│     │                                                     │   ⢀⡀ ⢀⡀       ⢀⣀⣀⣰⠁⠘⡄⡀ ⢀⠔⠁ ⠸⡀ ⣀⣀ ⢀⠤⡀ ⡜   │
+│   0 └───────────────────────────────────────────        0 └⠈⠉⠉⠁⠈⠉⠁⠈⠉⠉⠉⠉⠉⠉⠉⠁─────⠉⠈⠉⠁────⠉⠉──⠉⠁─⠈⠉─── │
+│      78K                102K                126K           80K               103K               126K │
+│                                                                                                      │
+│ Prefill floor (C=1): 722,852,063,086 t/s + 3.30s ±0.16 a request, the low 10% line of 36 requests (p │
+│ < 0.01). Requests wait a median 1.34s above it.                                                      │
+│ Fixed (s): what a request pays at any size, at most the C=1 fit's; the prefill rates leave it out.   │
+│ Buffered stream: 46 of 144 replies arrived in one burst, so their first output came after their      │
+│ decode. They give no prefill or decode rate.                                                         │
+│ Decode: 97 of 144 replies arrived in network bursts, so decode is timed from the end of each reply's │
+│ first burst.                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  ¹ Cache hits align to 256-token units (inferred). Partial-block tails may be re-prefilled.
