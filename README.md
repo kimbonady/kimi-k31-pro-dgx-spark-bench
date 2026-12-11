@@ -10,13 +10,25 @@ We tested Knapcio’s Kimi-fast TP6 recipe with Kindling AI’s EXLR8 k1p5 check
 
 [Public review comparison](#public-three-way-comparison) · [Hardware and recipes](#setup) · [Private review aggregates](#private-engineering-trial) · [Throughput and context](#local-throughput-and-context) · [Drafter comparison](#speedbench-quick-and-the-firecrab-drafter) · [Reproduction and data](reproduce.md) · [Contributions](#what-would-help-the-next-comparison)
 
+## RealMark
+
+The three served configurations completed the public synthetic RealMark suite at C=1, C=2 and C=4. This run uses Kimi-fast v1.5.2 with Firecrab on the six-node arm.
+
+| Served configuration | Overall RIPAL | Grade | C=1 | C=2 | C=4 | Exact | Partial | Failed |
+|---|---:|:---:|---:|---:|---:|---:|---:|---:|
+| [GLM-5.3 Full K4-MC TP4](realmark/glm-full.card.txt) | 359.1 | A | 856.6 | 318.5 | 169.7 | 5 | 43 | 0 |
+| [Kimi K3.1 Pro TP6 + Firecrab](realmark/kimi-firecrab-full.card.txt) | 1027.8 | A+ | 908.4 | 1007.8 | 1185.9 | 46 | 2 | 0 |
+| [Kimi K3.1 Pro · Moonshot standard](realmark/moonshot-full.card.txt) | 1024.9 | A+ | 645.0 | 1035.9 | 1611.0 | 48 | 0 | 0 |
+
+[RealMark methodology, settings, and task-level data](realmark/README.md)
+
 ## Public three-way comparison
 
 We ran eight synthetic review cases covering reordered updates, admission counts, time-zone boundaries and inventory revisions. Each family includes a defective proposal and a corrected control. We selected the reordered-update and inventory-revision defect cases for a second pass before reading the responses. Each answer has three rubric points for identifying the issue or verifying the control, showing evidence and proposing a testable correction or check. One evaluator scored the final answers under randomized labels, then recorded the scores before revealing the model names. [Cases](cases.json) · [Scoring rubric](rubric.md) · [All 30 final answers](synthetic-answers.jsonl)
 
 The three arms received identical messages, with 163,840 generated tokens available per request. Kimi used maximum reasoning effort on both deployments. GLM used a separate 131,072-token reasoning allowance. Sampling was at temperature 1 across the three arms. The two local arms used `top_p=1`. Kimi-fast v1.5.1 rejects `top_p=0.95` with sampling active, while the Moonshot API fixes `top_p` at 0.95. This compares the served configurations, including the runtime and sampling policy. [Kimi-fast v1.5.1](https://github.com/knapcio/kimi-fast/tree/v1.5.1) · [Moonshot API limits](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart#important-limits)
 
-All measured Kimi-fast inference in this report used v1.5.1 at `d0dfc418`. We also built the newer v1.5.2 at `7dc6340e`, verified its binaries on six nodes and validated the launch plan with a dry run. The decode and local mirroring changes in v1.5.2 need their own inference results. [Kimi-fast v1.5.2 release](https://github.com/knapcio/kimi-fast/releases/tag/v1.5.2)
+All measured Kimi-fast inference in the review and throughput sections used v1.5.1 at `d0dfc418`. We also built the newer v1.5.2 at `7dc6340e`, verified its binaries on six nodes and validated the launch plan with a dry run. The RealMark section above covers a separate v1.5.2 run. [Kimi-fast v1.5.2 release](https://github.com/knapcio/kimi-fast/releases/tag/v1.5.2)
 
 ![First-pass scores out of 24, total wall time and generated tokens for GLM, local Kimi and hosted Kimi](figures/synthetic-overview.png)
 
