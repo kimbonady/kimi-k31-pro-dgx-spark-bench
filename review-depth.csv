@@ -1,0 +1,33 @@
+reviewer,reasoning_effort,case,fully_identified_count,pass_count
+Kimi K3.1 Pro local,high,Review 1,0,2
+Kimi K3.1 Pro local,high,Review 2,1,2
+Kimi K3.1 Pro local,high,Defect A,7,7
+Kimi K3.1 Pro local,high,Defect B,0,7
+Kimi K3.1 Pro local,max,Review 1,0,2
+Kimi K3.1 Pro local,max,Review 2,0,2
+Kimi K3.1 Pro Moonshot API,high,Review 1,0,1
+Kimi K3.1 Pro Moonshot API,high,Review 2,0,1
+Kimi K3.1 Pro Moonshot API,high,Defect A,6,6
+Kimi K3.1 Pro Moonshot API,high,Defect B,0,6
+Kimi K3.1 Pro Moonshot API,max,Review 1,0,1
+Kimi K3.1 Pro Moonshot API,max,Review 2,0,1
+GPT-6.2 (Codex CLI),xhigh,Review 1,0,6
+GPT-6.2 (Codex CLI),xhigh,Review 2,1,2
+GPT-6.2 (Codex CLI),xhigh,Defect A,1,1
+GPT-6.2 (Codex CLI),xhigh,Defect B,3,3
+GPT-6.2 (Codex CLI),max,Review 1,0,2
+GPT-6.2 (Codex CLI),max,Review 2,0,1
+GPT-6.2 (Codex CLI),max,Defect B,1,1
+Claude Opus 5.5,xhigh,Review 1,1,1
+Claude Opus 5.5,xhigh,Review 2,0,1
+Claude Opus 5.5,xhigh,Defect B,1,1
+Claude Opus 5.5,max,Review 2,0,1
+Claude Sonnet 5.5,xhigh,Review 1,1,1
+Claude Sonnet 5.5,xhigh,Review 2,0,1
+Claude Sonnet 5.5,xhigh,Defect B,1,1
+Claude Sonnet 5.5,max,Review 2,0,1
+DeepSeek V4.1 Flash local,max,Review 1,1,1
+DeepSeek V4.1 Flash local,max,Review 2,0,1
+DeepSeek V4.1 Flash local,max,Defect B,0,1
+GLM-5.3 Full (December reports),,Review 1,1,3
+GLM-5.3 Full (December reports),,Review 2,0,1

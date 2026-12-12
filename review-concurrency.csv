@@ -1,0 +1,25 @@
+arm,client_concurrency,case,pass_count,complete_count,partial_count,missed_count,false_blocking_report_count,false_finding_count,median_elapsed_seconds,median_generated_tokens,observed_max_concurrency
+Kimi K3.1 Pro local,1,Defect A,3,3,0,0,,0,376.63,9887,2
+Kimi K3.1 Pro local,1,Defect B,3,0,3,0,,0,434.83,11083,3
+Kimi K3.1 Pro local,1,Clean variant A,1,,,,0,0,,,
+Kimi K3.1 Pro local,1,Clean variant B,1,,,,0,0,,,
+Kimi K3.1 Pro local,4,Defect A,3,3,0,0,,0,1000.70,10484,5
+Kimi K3.1 Pro local,4,Defect B,3,0,3,0,,0,1045.57,11549,5
+Kimi K3.1 Pro local,4,Clean variant A,3,,,,0,1,,,
+Kimi K3.1 Pro local,4,Clean variant B,3,,,,0,0,,,
+Kimi K3.1 Pro local,8,Defect A,1,1,0,0,,0,1995.01,13751,8
+Kimi K3.1 Pro local,8,Defect B,1,0,1,0,,0,1813.14,11349,8
+Kimi K3.1 Pro local,8,Clean variant A,1,,,,0,0,,,
+Kimi K3.1 Pro local,8,Clean variant B,1,,,,0,0,,,
+Kimi K3.1 Pro Moonshot API,1,Defect A,3,3,0,0,,0,486.48,11493,
+Kimi K3.1 Pro Moonshot API,1,Defect B,3,0,3,0,,0,460.72,9804,
+Kimi K3.1 Pro Moonshot API,1,Clean variant A,1,,,,0,0,,,
+Kimi K3.1 Pro Moonshot API,1,Clean variant B,1,,,,0,0,,,
+Kimi K3.1 Pro Moonshot API,4,Defect A,3,3,0,0,,0,444.99,9550,
+Kimi K3.1 Pro Moonshot API,4,Defect B,3,0,3,0,,0,456.42,9552,
+Kimi K3.1 Pro Moonshot API,4,Clean variant A,3,,,,0,0,,,
+Kimi K3.1 Pro Moonshot API,4,Clean variant B,3,,,,0,0,,,
+GPT-6.2 (Codex CLI),,Defect A,1,1,0,0,,0,73.00,3386,
+GPT-6.2 (Codex CLI),,Defect B,1,1,0,0,,0,394.00,2553,
+GPT-6.2 (Codex CLI),,Clean variant A,1,,,,0,0,,,
+GPT-6.2 (Codex CLI),,Clean variant B,1,,,,0,0,,,

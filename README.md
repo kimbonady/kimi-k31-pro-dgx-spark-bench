@@ -146,6 +146,42 @@ GLM and local Kimi passed the same visible and independent checks on two hands-o
 
 OMP 18.2.4 showed a 163,840-token limit in the selected model configuration while the original request body carried 64,000. Enabling `compat.clampOutputToModelMax` changed the observed outgoing limit to 163,840. The replays kept the same task inputs, recipe and maximum reasoning effort. Their longest response was 12,041 tokens and both patches passed the original checks. A practical diagnostic is to capture the outgoing cap and finish reason alongside each oracle result, then change only the cap for a targeted replay. [Agent replay measurements](agent-replays.csv)
 
+### Hosted API, request concurrency and review depth (12 December)
+
+We repeated the private review set on Kimi-fast v1.5.2 with the Firecrab drafter. The earlier trial used v1.5.1 with Inferact. We added Moonshot’s standard hosted `kimi-k3.1-pro` API and four reference reviewers. Every arm received the same single review message. Local Kimi ran at client concurrency C=1, C=4 and C=8, and the API at C=1 and C=4. Each C=4 batch sent the four targeted documents at once. Another workload shared the local engine for part of the run, so the engine reported up to 3 active requests during some C=1 calls and up to 5 during C=4 batches.
+
+| Arm | Client C | Defect A complete | Defect B complete | Clean passes | False blocking reports | Median wall time | Median generated tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kimi K3.1 Pro local | 1 | 3/3 | 0/3 | 2 | 0 | 380.77 s | 10,001 |
+| Kimi K3.1 Pro local | 4 | 3/3 | 0/3 | 6 | 0 | 1,023.13 s | 11,017 |
+| Kimi K3.1 Pro local | 8 | 1/1 | 0/1 | 2 | 0 | 1,904.07 s | 12,550 |
+| Kimi K3.1 Pro · Moonshot API | 1 | 3/3 | 0/3 | 2 | 0 | 469.27 s | 9,978 |
+| Kimi K3.1 Pro · Moonshot API | 4 | 3/3 | 0/3 | 6 | 0 | 450.71 s | 9,551 |
+| GPT-6.2 (Codex CLI), `xhigh` | — | 1/1 | 1/1 | 2 | 0 | 233.50 s | 2,970 |
+
+Concurrency changed the local wall time, not the targeted verdicts. All 13 Kimi passes fully identified Defect A, and all 13 found Defect B only partly. None of the 18 Kimi clean passes reported the corrected defect as active. Local and hosted Kimi returned the same verdicts. A single hosted request was not faster than a local request on a quiet engine. The 24 Moonshot calls all ended with `stop`, read 45,726 tokens, generated 313,351 and cost USD 3.21. Median wall time and generated tokens cover the defect variants. [Aggregate concurrency measurements](review-concurrency.csv)
+
+We then asked which reviewers fully identify the hidden mechanism of each document. Each cell counts the passes that met the predefined criterion, over the passes scored. Kimi passes are pooled across concurrency settings. The December GLM reports came from three different settings, one report each.
+
+| Reviewer | `reasoning_effort` | Review 1 | Review 2 | Defect A | Defect B |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Kimi K3.1 Pro local | `high` | 0/2 | 1/2 | 7/7 | 0/7 |
+| Kimi K3.1 Pro local | `max` | 0/2 | 0/2 | — | — |
+| Kimi K3.1 Pro · Moonshot API | `high` | 0/1 | 0/1 | 6/6 | 0/6 |
+| Kimi K3.1 Pro · Moonshot API | `max` | 0/1 | 0/1 | — | — |
+| GPT-6.2 (Codex CLI) | `xhigh` | 0/6 | 1/2 | 1/1 | 3/3 |
+| GPT-6.2 (Codex CLI) | `max` | 0/2 | 0/1 | — | 1/1 |
+| Claude Opus 5.5 (Claude Code) | `xhigh` | 1/1 | 0/1 | — | 1/1 |
+| Claude Opus 5.5 (Claude Code) | `max` | — | 0/1 | — | — |
+| Claude Sonnet 5.5 (Claude Code) | `xhigh` | 1/1 | 0/1 | — | 1/1 |
+| Claude Sonnet 5.5 (Claude Code) | `max` | — | 0/1 | — | — |
+| DeepSeek V4.1 Flash local | `max` | 1/1 | 0/1 | — | 0/1 |
+| GLM-5.3 Full (December reports) | three settings | 1/3 | 0/1 | — | — |
+
+No reviewer identified every mechanism. The Review 1 mechanism was found by Opus, Sonnet, DeepSeek and one GLM report, never by GPT-6.2 or Kimi. The Review 2 mechanism was found by one GPT-6.2 pass and one local Kimi pass, never by Opus or Sonnet. Defect B separated GPT-6.2, Opus and Sonnet from Kimi and DeepSeek. Maximum effort added no identification in these runs. Most frontier cells are single passes at temperature 1, so the table shows coverage patterns, not rates.
+
+Kimi and DeepSeek received direct chat-completion requests. GPT-6.2 ran in Codex CLI in an empty read-only repository. Opus and Sonnet ran in Claude Code with no tools. Local Kimi used `top_p=1`, while the Moonshot API fixes `top_p=0.95`. On our local DeepSeek deployment, the `reasoning_effort` directive did not reach the model: prompts measured 39 tokens at `low`, `high` and `max`. The `max` setting only raised the reasoning budget to 65,536 tokens. One evaluator scored the full batches under new randomized labels. Two evaluators scored the targeted depth checks independently. They agreed on all 29 doubled verdicts and recognized all 8 previously scored anchor reports. [Aggregate depth measurements](review-depth.csv)
+
 ## Local throughput and context
 
 The throughput rows use the same texts and 384-token generation limit across the three local arms. The matched requests disable thinking and use temperature zero. Finishing with `length` is expected in these fixed-output runs. Every marker check passed. Aggregate throughput divides total generated tokens by the request or batch wall time, including prefill, decoding and transport. TTFT is time to first streamed token. [Batch measurements](throughput.csv) · [Exact synthetic prompts and expected markers](performance-prompts.json)
